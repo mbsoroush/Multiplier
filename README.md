@@ -4,7 +4,6 @@ A **16×16-bit signed multiplier** written in VHDL, using radix-2 **Booth's algo
 
 ![VHDL](https://img.shields.io/badge/Language-VHDL-543978?style=flat-square)
 ![Digital Logic](https://img.shields.io/badge/Domain-Digital%20Design-0A7D91?style=flat-square)
-![Computer Architecture](https://img.shields.io/badge/Domain-Computer%20Architecture-2E7D32?style=flat-square)
 
 ## Features
 
