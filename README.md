@@ -54,7 +54,7 @@ A **16×16-bit signed multiplier** written in VHDL, using radix-2 **Booth's algo
 | `multipling` | `regs_we`, `regs_sh`, `mult_we` (shift and accumulate) | `finished` when `count_done = 1` |
 | `finished` | `ready` | `rst_start` when `start = 1` |
 
-## Interface
+### Interface
 
 | Port | Dir | Width | Description |
 |------|-----|-------|-------------|
