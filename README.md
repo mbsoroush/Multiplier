@@ -1,4 +1,4 @@
-# 🔢 Multiplier — Booth Multiplier in VHDL
+# 🔢 Multiplier
 
 A **16×16-bit signed multiplier** written in VHDL, using radix-2 **Booth's algorithm** and a classic **datapath + controller** architecture. Two 16-bit two's-complement operands go in and a 32-bit signed product comes out in 16 clock cycles. The design is built bottom-up from reusable components: full adders, registers, and shift registers.
 
@@ -6,7 +6,7 @@ A **16×16-bit signed multiplier** written in VHDL, using radix-2 **Booth's algo
 ![Digital Logic](https://img.shields.io/badge/Domain-Digital%20Design-0A7D91?style=flat-square)
 ![Computer Architecture](https://img.shields.io/badge/Domain-Computer%20Architecture-2E7D32?style=flat-square)
 
-## ✨ Features
+## Features
 
 - **Signed multiplication** of two 16-bit numbers into a 32-bit result
 - **Booth's algorithm**: adds or subtracts the shifted multiplicand depending on pairs of multiplier bits
@@ -14,7 +14,7 @@ A **16×16-bit signed multiplier** written in VHDL, using radix-2 **Booth's algo
 - **Start/ready handshake** driven by a 4-state FSM
 - **Modular, structural design** with reusable generic components (`size` generic on adders and registers)
 
-## 🏗️ Architecture
+## Architecture
 
 ```
             ┌──────────────────────── Multiplier (top) ────────────────────────┐
@@ -55,7 +55,7 @@ A **16×16-bit signed multiplier** written in VHDL, using radix-2 **Booth's algo
 | `multipling` | `regs_we`, `regs_sh`, `mult_we` (shift and accumulate) | `finished` when `count_done = 1` |
 | `finished` | `ready` | `rst_start` when `start = 1` |
 
-## 🔌 Interface
+## Interface
 
 | Port | Dir | Width | Description |
 |------|-----|-------|-------------|
@@ -67,7 +67,7 @@ A **16×16-bit signed multiplier** written in VHDL, using radix-2 **Booth's algo
 | `mult` | out | 32 | Product (valid when `ready = 1`) |
 | `ready` | out | 1 | High when the result is valid |
 
-## 📁 Files
+## Files
 
 | File | Entity | Role |
 |------|--------|------|
@@ -84,7 +84,7 @@ A **16×16-bit signed multiplier** written in VHDL, using radix-2 **Booth's algo
 | `n_BitPISO.vhd` | `n_BitPiso` | Parallel-in register with arithmetic right shift and serial outputs |
 | `test.vhd` | `test_multiplier` | Testbench |
 
-## 🧪 Testbench
+## Testbench
 
 `test.vhd` runs one multiplication:
 
@@ -96,7 +96,7 @@ A **16×16-bit signed multiplier** written in VHDL, using radix-2 **Booth's algo
 
 The clock period is 10 ns, `reset` is held for 10 ns, and `start` is pulsed from 10 ns to 20 ns. Run for about **300 ns** and look for `ready = 1` with `mult = 0xEF80F75C`. The testbench has no automatic check, so inspect the waveform.
 
-## 🚀 Getting Started
+## Getting Started
 
 1. Clone the repository:
    ```bash
@@ -121,10 +121,14 @@ ghdl -e test_multiplier
 ghdl -r test_multiplier --stop-time=300ns --vcd=wave.vcd
 ```
 
-## 🎯 Learning Objectives
+## Learning Objectives
 
 - Separate **datapath** from **control** in a digital design
 - Implement **Booth's algorithm** for signed multiplication in hardware
 - Build larger systems from reusable, generic components
 - Design a finite-state machine with a start/ready handshake
 - Verify a design with a VHDL testbench
+
+## License
+
+This project is licensed under the GNU General Public License v3.0 (GPL-3.0). See the [LICENSE](LICENSE) file for details.
